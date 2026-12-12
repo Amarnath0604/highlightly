@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Highlightly Importer</title>
+    <style>
+      body {
+        width: 310px;
+        margin: 0;
+        padding: 14px;
+        font: 13px/1.45 Inter, system-ui, -apple-system, sans-serif;
+        background: #16151a;
+        color: #f1eff4;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 17px;
+        margin-bottom: 10px;
+      }
+      .logo i {
+        color: #e8604c;
+        font-style: normal;
+      }
+      .card {
+        background: #1f1e25;
+        border: 1px solid #2f2d37;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        color: #9a96a3;
+        margin-bottom: 5px;
+        font-weight: 600;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid #2f2d37;
+        background: #16151a;
+        color: #f1eff4;
+        font: inherit;
+      }
+      button {
+        width: 100%;
+        margin-top: 8px;
+        padding: 9px 12px;
+        border: 0;
+        border-radius: 9px;
+        background: #e8604c;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .sec {
+        background: #2a2833;
+      }
+      .status {
+        font-size: 12px;
+        color: #9a96a3;
+        margin-top: 8px;
+        min-height: 16px;
+      }
+      .status.err {
+        color: #f87171;
+      }
+      .status.ok {
+        color: #4ade80;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="logo">Highlight<i>ly</i> Importer</div>
+
+    <div class="card" id="activeCard" style="display: none">
+      <div id="activeLabel" style="font-weight: 600"></div>
+      <button id="sendCurrentBtn">Send This Profile to Highlightly</button>
+    </div>
+
+    <div class="card">
+      <label for="usernameInput">Fetch any public Instagram username</label>
+      <input id="usernameInput" placeholder="e.g. adhupraba_" />
+      <button id="fetchBtn">Fetch &amp; Open in Highlightly</button>
+    </div>
+
+    <div class="card">
+      <label for="appUrlInput">Highlightly App URL</label>
+      <input id="appUrlInput" value="http://localhost:5173" />
+    </div>
+
+    <div class="status" id="status"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>
